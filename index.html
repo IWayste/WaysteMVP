@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wayste MVP Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#booking" aria-label="Wayste home">
+        <span class="brand-mark">W</span>
+        <span>Wayste</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#booking">Book</a>
+        <a href="#dispatch">Dispatch</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="top-cta" href="#booking">Try demo</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">AI dispatch and booking for local trades</p>
+          <h1 id="hero-title">Wayste turns a service request into a scheduled job.</h1>
+          <p class="hero-subtitle">
+            A prototype for HVAC and electrical contractors: online booking, calendar
+            placement, route planning, delay texts, and availability-aware pricing.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#booking">Create a booking</a>
+            <a class="button secondary" href="#dispatch">View dispatch board</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Wayste dispatch preview">
+          <div class="map-panel">
+            <div class="route-line"></div>
+            <span class="pin pin-a">1</span>
+            <span class="pin pin-b">2</span>
+            <span class="pin pin-c">3</span>
+            <span class="pin pin-d">4</span>
+            <div class="map-card">
+              <span>Next job</span>
+              <strong id="heroNextJob">Capacitor replacement</strong>
+              <small id="heroNextMeta">12:30 PM · 18 min drive</small>
+            </div>
+          </div>
+          <div class="live-card">
+            <span class="live-dot"></span>
+            <div>
+              <strong>Calendar synced</strong>
+              <small id="heroCalendarNote">3 jobs scheduled today</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow" aria-label="Prototype workflow">
+        <article>
+          <span>01</span>
+          <h2>Customer books</h2>
+          <p>Service type, address, urgency, and time preference become a job request.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Wayste schedules</h2>
+          <p>The booking appears in the day view with drive-time and capacity context.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Owner dispatches</h2>
+          <p>The contractor can send delay texts and use the best route suggestion.</p>
+        </article>
+      </section>
+
+      <section class="app-shell" id="booking" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <p class="eyebrow">MVP interaction</p>
+          <h2 id="booking-title">Customer booking page</h2>
+          <p>
+            This is the first version I would use in sales demos: a simple booking
+            flow that instantly updates the contractor dashboard.
+          </p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="bookingForm">
+            <label>
+              Customer name
+              <input name="customerName" type="text" value="Jordan Miller" required />
+            </label>
+            <label>
+              Phone number
+              <input name="phone" type="tel" value="(555) 018-4422" required />
+            </label>
+            <label>
+              Service address
+              <input name="address" type="text" value="214 Maple Ridge Dr" required />
+            </label>
+            <label>
+              Service type
+              <select name="serviceType">
+                <option>AC tune-up</option>
+                <option selected>Capacitor replacement</option>
+                <option>Thermostat install</option>
+                <option>Panel inspection</option>
+                <option>Outlet repair</option>
+              </select>
+            </label>
+            <label>
+              Preferred time
+              <select name="timeSlot">
+                <option value="09:00">9:00 AM</option>
+                <option value="10:30">10:30 AM</option>
+                <option value="12:30" selected>12:30 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+              </select>
+            </label>
+            <label>
+              Urgency
+              <select name="urgency">
+                <option value="standard">Standard</option>
+                <option value="same-day" selected>Same-day</option>
+                <option value="emergency">Emergency</option>
+              </select>
+            </label>
+            <button class="button primary full" type="submit">Add to calendar</button>
+          </form>
+
+          <aside class="quote-panel" aria-live="polite">
+            <div>
+              <p class="panel-label">Recommended price</p>
+              <strong id="priceEstimate">$218</strong>
+              <span id="priceReason">Same-day slot + busy calendar</span>
+            </div>
+            <div class="quote-breakdown" id="priceBreakdown"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dispatch" aria-labelledby="dispatch-title">
+        <div class="section-heading">
+          <p class="eyebrow">Owner dashboard</p>
+          <h2 id="dispatch-title">Dispatch board</h2>
+          <p>
+            This demo shows the contractor what they would actually manage every
+            morning: jobs, route order, drive time, and customer messages.
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel schedule-panel" aria-labelledby="schedule-title">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Today</p>
+                <h3 id="schedule-title">Calendar</h3>
+              </div>
+              <span class="status-pill" id="jobCount">3 jobs</span>
+            </div>
+            <div class="job-list" id="jobList"></div>
+          </section>
+
+          <section class="panel route-panel" aria-labelledby="route-title">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Suggested order</p>
+                <h3 id="route-title">Route</h3>
+              </div>
+              <span class="status-pill" id="routeMiles">42 mi</span>
+            </div>
+            <div class="route-visual" aria-hidden="true">
+              <span class="route-node node-1"></span>
+              <span class="route-node node-2"></span>
+              <span class="route-node node-3"></span>
+              <span class="route-node node-4"></span>
+            </div>
+            <ol class="route-list" id="routeList"></ol>
+          </section>
+
+          <section class="panel message-panel" aria-labelledby="sms-title">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Customer communication</p>
+                <h3 id="sms-title">Delay SMS</h3>
+              </div>
+              <button class="icon-button" id="delayButton" type="button" aria-label="Send delay text">
+                Send
+              </button>
+            </div>
+            <div class="phone-frame">
+              <div class="sms-bubble" id="smsPreview">
+                Hi Jordan, your technician is running about 30 minutes behind due
+                to a previous job. Updated arrival window: 1:00-1:30 PM.
+              </div>
+            </div>
+            <p class="helper-text" id="smsStatus">Ready to notify the next customer.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="pricing-lab" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <p class="eyebrow">Pricing experiment</p>
+          <h2 id="pricing-title">Availability-aware price controls</h2>
+          <p>
+            In a real product, the owner would set the aggressiveness. The customer
+            sees a clean quote; the business sees why Wayste recommended it.
+          </p>
+        </div>
+
+        <div class="pricing-controls">
+          <label>
+            Calendar fullness
+            <input id="capacitySlider" type="range" min="20" max="100" value="78" />
+            <span id="capacityValue">78%</span>
+          </label>
+          <label>
+            Pricing mode
+            <select id="pricingMode">
+              <option value="conservative">Conservative</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="aggressive">Aggressive</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
